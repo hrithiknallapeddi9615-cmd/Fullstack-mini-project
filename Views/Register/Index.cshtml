@@ -1,0 +1,32 @@
+@model IEnumerable<FormMVCProject.Models.Register>
+<h2>Users List</h2>
+<div class="text-end mb-3">
+    <a asp-action="Create" class="btn btn-success">Add New Detail</a>
+</div>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>DOB</th>
+            <th>Gender</th>
+            <th>Country</th>
+            <th>Username</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.fullname</td>
+                <td>@user.email</td>
+                <td>@user.phone</td>
+                <td>@user.dob.ToShortDateString()</td>
+                <td>@user.gender</td>
+                <td>@user.country</td>
+                <td>@user.username</td>
+            </tr>
+        }
+    </tbody>
+</table>
